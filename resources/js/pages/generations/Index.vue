@@ -2,7 +2,7 @@
 import { Head, router, useForm, usePoll } from '@inertiajs/vue3';
 import { useDebounceFn } from '@vueuse/core';
 import { Plus, Trash2 } from '@lucide/vue';
-import { computed, ref, watch } from 'vue';
+import { computed, onMounted, ref, watch } from 'vue';
 import CreditController from '@/actions/App/Http/Controllers/CreditController';
 import GenerationController from '@/actions/App/Http/Controllers/GenerationController';
 import GenerationCard from '@/components/GenerationCard.vue';
@@ -130,6 +130,8 @@ const referenceError = (index: number) =>
     (form.errors as Record<string, string | undefined>)[
         `reference_images.${index}`
     ];
+    
+onMounted(refreshEstimate);
 </script>
 
 <template>
